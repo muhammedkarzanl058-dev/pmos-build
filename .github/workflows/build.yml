@@ -1,0 +1,22 @@
+name: Build postmarketOS Fire 7
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install pmbootstrap
+        run: python3 -m pip install --user pmbootstrap
+
+      - name: Generate Recovery Zip
+        run: |
+          ~/.local/bin/pmbootstrap init --aports= --work=/tmp/pmb --vendor=amazon --device=amazon-ford --ui=weston
+          ~/.local/bin/pmbootstrap install --android-recovery-zip
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pmos-amazon-ford-zip
+          path: /tmp/pmb/chroot_native/tmp/*.zip
